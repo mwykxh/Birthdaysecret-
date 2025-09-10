@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Radha ❤️</title>
+  <style>
+    /* --- Base --- */
+    :root{
+      --pink1:#ffdde1;
+      --pink2:#ee9ca7;
+      --accent:#d63384;
+      --card:#fff6fb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; font-family: "Georgia", serif;
+      background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.12) 0 8%, transparent 9%),
+                  linear-gradient(135deg,var(--pink1),var(--pink2));
+      color:#222; overflow-x:hidden;
+      display:flex; align-items:center; justify-content:center; padding:30px;
+    }
+
+    /* --- Container --- */
+    .wrap{
+      width:100%; max-width:920px; text-align:center;
+      position:relative; padding:32px; border-radius:20px;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    h1 { font-size:2.6rem; margin:6px 0 8px; color:var(--accent);
+         text-shadow:0 6px 18px rgba(214,51,132,0.18); }
+    .sub { font-size:1rem; color:#8b2a5b; margin-bottom:18px; }
+
+    /* --- Letter card --- */
+    .card {
+      margin: 18px auto; padding:22px 26px;
+      background:var(--card); border-radius:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      line-height:1.7; font-size:1.08rem; text-align:left;
+      transform-origin:center;
+      animation:cardPop 700ms ease;
+    }
+    @keyframes cardPop { from{transform:scale(.98);opacity:0} to{transform:scale(1);opacity:1} }
+
+    .signature{ margin-top:18px; font-size:1.15rem; color:var(--accent); font-style:italic; text-align:right; }
+
+    /* --- Floating hearts & confetti --- */
+    .floating {
+      position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:5;
+    }
+    .heart {
+      position:absolute; bottom:-30px; font-size:20px; pointer-events:auto; cursor:pointer;
+      user-select:none; transform-origin:center;
+      filter:drop-shadow(0 6px 10px rgba(0,0,0,0.08));
+    }
+    .confetti-piece {
+      width:10px; height:16px; position:absolute; opacity:0.95; transform:rotate(15deg);
+      pointer-events:none;
+    }
+
+    /* --- Modal surprise --- */
+    .modal {
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.35); z-index:20; display:none;
+    }
+    .modal .box {
+      width:calc(100% - 60px); max-width:720px; padding:28px; border-radius:18px;
+      background:linear-gradient(180deg,#fff0f8,#fff6fb); box-shadow:0 18px 50px rgba(0,0,0,0.28);
+      text-align:center; transform:translateY(12px); animation:popIn 400ms ease;
+    }
+    @keyframes popIn { from{opacity:0; transform:translateY(30px) scale(.98)} to{opacity:1; transform:translateY(0) scale(1)} }
+    .modal .close { margin-top:18px; cursor:pointer; color:var(--accent); font-weight:700; }
+
+    /* --- Footer controls (music / share) --- */
+    .controls { margin-top:16px; display:flex; gap:10px; justify-content:center; align-items:center; }
+    .btn { background:transparent; border:1px solid rgba(200,0,80,0.09); padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600; }
+    .btn:active{ transform:translateY(1px) }
+
+    /* small screens */
+    @media (max-width:520px){ h1{font-size:1.9rem} .card{font-size:1rem} }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="headline">
+    <h1 id="headline">🎉 Happy Birthday Radha (My Nani) ❤️</h1>
+    <div class="sub">On this day — <strong>11th September 2009</strong> — someone miracle-entered the world. Today I celebrate you.</div>
+
+    <div class="card" id="letter">
+      <p><strong>My Dearest Radha (My Nani ❤️),</strong></p>
+
+      <p>On this beautiful day, <strong>11th September 2009</strong>, the world was blessed with someone truly special—you. Since you came into my life, every ordinary moment turned into something I want to keep forever. Your laugh, your small kindnesses, the quiet way you hold my hand — these are my treasures.</p>
+
+      <p>We have chapters written in smiles, silly fights turned lessons, late-night talks turned promises. I promise to stand by you in every laugh and every storm. I'll keep making you tea when you're tired, stealing your hoodies when you're cold, and writing silly little notes so you always remember how loved you are.</p>
+
+      <p>Today I celebrate the miracle that is you — and I vow to make this day unforgettable for you, because you make every day unforgettable for me.</p>
+
+      <p><strong>Happy Birthday, my love. May this day shine for you like you shine for me.</strong></p>
+
+      <div class="signature">Forever and always yours,<br>💖 Kosu</div>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button class="btn" id="playPause">⏯ Play Piano</button>
+      <button class="btn" id="revealLink">✨ Surprise (Click a heart too!)</button>
+    </div>
+  </div>
+
+  <!-- floating container -->
+  <div class="floating" id="floating"></div>
+
+  <!-- hidden surprise modal -->
+  <div class="modal" id="modal">
+    <div class="box" role="dialog" aria-modal="true">
+      <h2 style="color:#c21a66; margin:6px 0 8px">💖 A Secret for My Nani</h2>
+      <p style="font-size:1.12rem; line-height:1.6; color:#4a1033">
+        I love you more than everything, Radha. You are my sunrise and my home. Thank you for every laugh, every hug, and every tiny moment. Forever yours — <strong>Kosu</strong> ❤️
+      </p>
+      <div class="close btn" id="closeModal">Close</div>
+    </div>
+  </div>
+
+  <!-- audio (pixabay free piano) -->
+  <audio id="bgm" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a0462ec31.mp3?filename=romantic-piano-112194.mp3" type="audio/mp3">
+    <!-- fallback: user may need to allow autoplay in browser -->
+  </audio>
+
+  <script>
+    /* ----------------------------
+       Floating hearts + confetti
+       ---------------------------- */
+    const floating = document.getElementById('floating');
+    const modal = document.getElementById('modal');
+
+    function rand(min,max){ return Math.random()*(max-min)+min }
+
+    function makeHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '❤';
+      const size = Math.floor(rand(18,40));
+      h.style.fontSize = size+'px';
+      h.style.left = rand(3,92) + 'vw';
+      // random delay to stagger
+      h.style.bottom = '-40px';
+      h.style.opacity = 0.95;
+      h.style.transition = 'transform 6s linear, bottom 6s linear, opacity 6s linear';
+      h.style.zIndex = 6;
+      h.onclick = () => openSurprise(); // clicking reveals modal
+      floating.appendChild(h);
+
+      // animate upward with random sway
+      setTimeout(()=> {
+        const rotate = rand(200,950);
+        const endLeft = Math.max(2, Math.min(96, parseFloat(h.style.left) + rand(-12,12)));
+        h.style.left = endLeft + 'vw';
+        h.style.bottom = '110vh';
+        h.style.transform = `rotate(${rotate}deg) scale(1.02)`;
+        h.style.opacity = 0;
+      }, 50);
+
+      // remove after animation
+      setTimeout(()=> h.remove(), 6800);
+    }
+
+    // confetti burst utility
+    function burstConfetti(xPercent=50, count=26){
+      for(let i=0;i<count;i++){
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = xPercent + 'vw';
+        p.style.top = rand(30,60) + 'vh';
+        p.style.background = ['#ff5d8f','#ffd166','#ff9a8b','#d63384','#ffc1e3'][Math.floor(rand(0,5))];
+        p.style.transform = `translate(${rand(-120,120)}px, ${rand(-120,120)}px) rotate(${rand(0,360)}deg)`;
+        p.style.opacity = 0.95;
+        p.style.transition = 'transform 1300ms ease-out, opacity 1300ms';
+        floating.appendChild(p);
+        setTimeout(()=> { p.style.opacity=0; p.remove(); }, 1500);
+      }
+    }
+
+    // periodic hearts
+    const heartInterval = setInterval(makeHeart, 420);
+
+    // optional extra burst when reveal pressed
+    function openSurprise(){
+      modal.style.display = 'flex';
+      burstConfetti(48, 40);
+      // gentle pulse on the card
+      const card = document.getElementById('letter');
+      card.animate([{transform:'scale(1)'},{transform:'scale(1.01)'},{transform:'scale(1)'}], {duration:900});
+    }
+
+    document.getElementById('revealLink').addEventListener('click', openSurprise);
+    document.getElementById('closeModal').addEventListener('click', ()=> modal.style.display='none');
+    modal.addEventListener('click', (e)=> { if(e.target===modal) modal.style.display='none' });
+
+    /* ----------------------------
+       Music play/pause & user gesture handling
+       ---------------------------- */
+    const bgm = document.getElementById('bgm');
+    const playPause = document.getElementById('playPause');
+    let playing = false;
+
+    function setBtn(){
+      playPause.textContent = playing ? '⏸ Pause Piano' : '⏯ Play Piano';
+    }
+
+    playPause.addEventListener('click', async ()=>{
+      try{
+        if(!playing){ await bgm.play(); playing=true; }
+        else { bgm.pause(); playing=false; }
+      }catch(e){
+        // autplay blocked -> show a short message (browsers sometimes block autoplay)
+        alert('Tap Play once more if your browser blocked autoplay.');
+      }
+      setBtn();
+    });
+
+    // try to autoplay softly (browsers may block); this won't error — it just won't play until user gesture.
+    bgm.volume = 0.6;
+    bgm.play().then(()=> { playing=true; setBtn(); }).catch(()=> { playing=false; setBtn(); });
+
+    /* ----------------------------
+       Small accessibility tweak: allow "Enter" on focused hearts container
+       ---------------------------- */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape' && modal.style.display==='flex') modal.style.display='none';
+    });
+
+    // Clean up when user leaves
+    window.addEventListener('beforeunload', ()=> { clearInterval(heartInterval); });
+  </script>
+</body>
+</html>
